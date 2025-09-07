@@ -27,24 +27,46 @@ func _number_buttons(btn):
 
 
 func _on_equal_btn_pressed():
-	has_been_used = false
+	if operator == "":
+		return
+
+	var a := first_number
+	var b : float
+
+	# Capture a new b only if the user typed since the last op
+	if has_been_used:
+		second_number = work_area.text.to_float()
+		b = second_number
+	else:
+		b = second_number
+
+	# Compute
 	var result : float
-	second_number = work_area.text.to_float()
 	match operator:
 		"+":
-			result = first_number + second_number
+			result = a + b
 		"-":
-			result = first_number - second_number
+			result = a - b
 		"*":
-			result = first_number * second_number
+			result = a * b
 		"/":
-			result = first_number / second_number
-	if prev_work_area.text.is_empty():
-		prev_work_area.text = str(second_number)
-	else:
-		prev_work_area.text = str(first_number) + " " + operator + " " + str(second_number)
+			if b == 0.0:
+				work_area.text = "Error"
+				prev_work_area.text = str(a) + " / 0 ="
+				has_been_used = false
+				decimal_allowed = true
+				return
+			result = a / b
+		_:
+			result = b
+
+	# Update displays
+	prev_work_area.text = str(a) + " " + operator + " " + str(b) + " ="
 	work_area.text = str(snappedf(result, 0.0000000001))
-	
+
+	# Prepare for repeat "="
+	first_number = result
+	has_been_used = false
 	decimal_allowed = true
 
 
