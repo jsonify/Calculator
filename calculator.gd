@@ -104,10 +104,7 @@ func _on_negate_btn_pressed():
 
 
 func _on_clear_btn_pressed():
-	has_been_used = false
-	prev_work_area.text = ""
-	work_area.text = "0"
-	decimal_allowed = true
+	get_tree().reload_current_scene()
 
 
 func _on_decimal_btn_pressed():
